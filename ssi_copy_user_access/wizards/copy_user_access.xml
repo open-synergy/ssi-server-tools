@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="copy_user_access_view_form" model="ir.ui.view">
+        <field name="name">Copy User Access</field>
+        <field name="model">copy_user_access</field>
+        <field name="arch" type="xml">
+            <form string="Copy Access Right From User">
+                <group colspan="4" cols="2">
+                    <field name="user_id" required="1" />
+                </group>
+                <footer>
+                    <button
+                        name="copy_access_right"
+                        string="Copy"
+                        type="object"
+                        class="oe_highlight"
+                    />
+                    <button
+                        string="Cancel"
+                        class="btn btn-secondary"
+                        special="cancel"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="copy_user_access_action" model="ir.actions.act_window">
+        <field name="name">Copy User Access</field>
+        <field name="res_model">copy_user_access</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="copy_user_access_view_form" />
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="base.model_res_users" />
+        <field name="binding_view_types">list,form</field>
+    </record>
+</odoo>
