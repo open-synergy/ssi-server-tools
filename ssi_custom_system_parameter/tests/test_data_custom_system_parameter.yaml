@@ -1,0 +1,101 @@
+scenarios:
+  - name: "Create, update and delete a parameter directly"
+    steps:
+      - step: "Create a new parameter"
+        action: "create"
+        model: "custom_system_parameter"
+        save_as: "param"
+        values:
+          key: "test.direct.key"
+          value: "test_value"
+
+      - step: "Assert parameter created"
+        action: "assert"
+        target: "param"
+        asserts:
+          key:
+            type: "value"
+            expected: "test.direct.key"
+          value:
+            type: "value"
+            expected: "test_value"
+
+      - step: "Update parameter value directly"
+        action: "write"
+        target: "param"
+        values:
+          value: "updated_value"
+
+      - step: "Assert parameter updated"
+        action: "assert"
+        target: "param"
+        asserts:
+          value:
+            type: "value"
+            expected: "updated_value"
+
+      - step: "Delete parameter"
+        action: "unlink"
+        target: "param"
+
+      - step: "Verify parameter deleted"
+        action: "search"
+        model: "custom_system_parameter"
+        domain: [["key", "=", "test.direct.key"]]
+        save_as: "deleted_result"
+        expect_count: 0
+
+  - name: "set_param on an existing key updates value without duplicating"
+    steps:
+      - step: "Get an empty custom_system_parameter recordset to call set_param on"
+        action: "search"
+        model: "custom_system_parameter"
+        domain: [["key", "=", "__probe__"]]
+        save_as: "model_probe"
+        expect_count: 0
+
+      - step: "Call set_param the first time"
+        action: "call"
+        target: "model_probe"
+        method: "set_param"
+        args:
+          - "test.setparam.key"
+          - "v1"
+
+      - step: "Assert one record created with value v1"
+        action: "search"
+        model: "custom_system_parameter"
+        domain: [["key", "=", "test.setparam.key"]]
+        save_as: "created_param"
+        expect_count: 1
+
+      - step: "Assert created value"
+        action: "assert"
+        target: "created_param"
+        asserts:
+          value:
+            type: "value"
+            expected: "v1"
+
+      - step: "Call set_param again on the same key with a new value"
+        action: "call"
+        target: "model_probe"
+        method: "set_param"
+        args:
+          - "test.setparam.key"
+          - "v2"
+
+      - step: "Assert still only one record for that key"
+        action: "search"
+        model: "custom_system_parameter"
+        domain: [["key", "=", "test.setparam.key"]]
+        save_as: "updated_param"
+        expect_count: 1
+
+      - step: "Assert value was updated, not duplicated"
+        action: "assert"
+        target: "updated_param"
+        asserts:
+          value:
+            type: "value"
+            expected: "v2"
