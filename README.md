@@ -24,6 +24,7 @@ addon | version | maintainers | summary
 [ssi_copy_move_user_from_group](ssi_copy_move_user_from_group/) | 19.0.1.0.0 |  | Copy/Move User From Group
 [ssi_copy_user_access](ssi_copy_user_access/) | 19.0.1.0.0 |  | Copy User Access
 [ssi_custom_system_parameter](ssi_custom_system_parameter/) | 19.0.1.0.0 |  | Custom System Parameter
+[ssi_duration](ssi_duration/) | 19.0.1.0.0 |  | Duration
 [ssi_frequency](ssi_frequency/) | 19.0.1.0.0 |  | Frequency
 [ssi_public_holiday](ssi_public_holiday/) | 19.0.1.0.0 |  | Public Holiday
 
