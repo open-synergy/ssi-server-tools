@@ -1,10 +1,11 @@
 [project]
 name = "odoo-addons-open-synergy-ssi-server-tools"
-version = "19.0.20260718.2"
+version = "19.0.20260718.3"
 dependencies = [
     "odoo-addon-ssi_copy_move_user_from_group==19.0.*",
     "odoo-addon-ssi_copy_user_access==19.0.*",
     "odoo-addon-ssi_custom_system_parameter==19.0.*",
+    "odoo-addon-ssi_public_holiday==19.0.*",
 ]
 classifiers=[
     "Programming Language :: Python",
