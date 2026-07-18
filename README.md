@@ -21,6 +21,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
+[ssi_copy_user_access](ssi_copy_user_access/) | 19.0.1.0.0 |  | Copy User Access
 [ssi_custom_system_parameter](ssi_custom_system_parameter/) | 19.0.1.0.0 |  | Custom System Parameter
 
 [//]: # (end addons)
