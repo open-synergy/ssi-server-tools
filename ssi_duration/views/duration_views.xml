@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl-3.0-standalone.html). -->
+<odoo>
+    <record id="duration_view_search" model="ir.ui.view">
+        <field name="name">duration - search</field>
+        <field name="model">duration</field>
+        <field
+            name="inherit_id"
+            ref="ssi_master_data_mixin.mixin_master_data_view_search"
+        />
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//group[@name='dom_active']" position="inside">
+                    <separator />
+                    <filter
+                        name="dom_include_weekend"
+                        string="Include Weekend"
+                        domain="[('include_weekend','=',True)]"
+                    />
+                    <filter
+                        name="dom_include_public_holiday"
+                        string="Include Public Holiday"
+                        domain="[('include_public_holiday','=',True)]"
+                    />
+                </xpath>
+            </data>
+        </field>
+    </record>
+
+    <record id="duration_view_list" model="ir.ui.view">
+        <field name="name">duration - list</field>
+        <field name="model">duration</field>
+        <field
+            name="inherit_id"
+            ref="ssi_master_data_mixin.mixin_master_data_view_tree"
+        />
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="number_of_days" />
+                    <field name="include_weekend" widget="boolean_toggle" />
+                    <field name="include_public_holiday" widget="boolean_toggle" />
+                </xpath>
+            </data>
+        </field>
+    </record>
+
+    <record id="duration_view_form" model="ir.ui.view">
+        <field name="name">duration - form</field>
+        <field name="model">duration</field>
+        <field
+            name="inherit_id"
+            ref="ssi_master_data_mixin.mixin_master_data_view_form"
+        />
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//field[@name='active']" position="before">
+                    <field name="relative_delta_year" />
+                    <field name="relative_delta_month" />
+                    <field name="relative_delta_day" />
+                    <field name="relative_delta_years" />
+                    <field name="relative_delta_months" />
+                    <field name="relative_delta_weeks" />
+                    <field name="relative_delta_days" />
+                    <field name="relative_delta_weekday" />
+                    <field name="number_of_days" />
+                    <field name="include_weekend" widget="boolean_toggle" />
+                    <field name="include_public_holiday" widget="boolean_toggle" />
+                </xpath>
+            </data>
+        </field>
+    </record>
+
+    <record id="duration_action" model="ir.actions.act_window">
+        <field name="name">Duration</field>
+        <field name="res_model">duration</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_duration"
+        parent="resource.menu_resource_config"
+        action="duration_action"
+        sequence="30"
+    />
+</odoo>

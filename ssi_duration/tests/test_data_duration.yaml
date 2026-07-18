@@ -1,0 +1,143 @@
+scenarios:
+  - name: "Duration - Create with number of days"
+    steps:
+      - step: "Create a duration with 5 working days"
+        action: "create"
+        model: "duration"
+        save_as: "duration"
+        values:
+          name: "5 Working Days"
+          code: "DUR001"
+          number_of_days: 5
+          include_weekend: false
+          include_public_holiday: false
+
+      - step: "Assert duration created"
+        action: "assert"
+        target: "duration"
+        asserts:
+          id:
+            type: "value"
+            operator: "is_truthy"
+          name:
+            type: "value"
+            expected: "5 Working Days"
+          number_of_days:
+            type: "value"
+            expected: 5
+          include_weekend:
+            type: "value"
+            expected: false
+
+  - name: "Duration - Create with relative delta months"
+    steps:
+      - step: "Create a duration with 3 months"
+        action: "create"
+        model: "duration"
+        save_as: "duration_months"
+        values:
+          name: "3 Months"
+          code: "DUR002"
+          number_of_days: 0
+          relative_delta_months: 3
+          include_weekend: true
+          include_public_holiday: true
+
+      - step: "Assert duration created with months"
+        action: "assert"
+        target: "duration_months"
+        asserts:
+          name:
+            type: "value"
+            expected: "3 Months"
+          relative_delta_months:
+            type: "value"
+            expected: 3
+
+  - name: "Duration - Edit number of days"
+    steps:
+      - step: "Create a duration"
+        action: "create"
+        model: "duration"
+        save_as: "duration"
+        values:
+          name: "Editable Duration"
+          code: "DUR003"
+          number_of_days: 2
+
+      - step: "Update number_of_days"
+        action: "write"
+        target: "duration"
+        values:
+          number_of_days: 7
+
+      - step: "Assert number_of_days updated"
+        action: "assert"
+        target: "duration"
+        asserts:
+          number_of_days:
+            type: "value"
+            expected: 7
+
+  - name: "Duration - Delete"
+    steps:
+      - step: "Create a duration to be deleted"
+        action: "create"
+        model: "duration"
+        save_as: "duration"
+        values:
+          name: "To Be Deleted"
+          code: "DUR004"
+          number_of_days: 1
+
+      - step: "Delete the duration"
+        action: "unlink"
+        target: "duration"
+
+      - step: "Verify the duration is gone"
+        action: "search"
+        model: "duration"
+        domain: [["code", "=", "DUR004"]]
+        save_as: "result"
+        expect_count: 0
+
+  - name:
+      "Duration - get_duration rejects an unresolved recordset instead of silently
+      returning the start date"
+    steps:
+      - step: "Search for a non-existing duration to obtain an empty recordset"
+        action: "search"
+        model: "duration"
+        domain: [["code", "=", "DUR_DOES_NOT_EXIST"]]
+        save_as: "missing_duration"
+        expect_count: 0
+
+      - step: "Calling get_duration on it must be rejected with an error"
+        action: "call"
+        target: "missing_duration"
+        method: "get_duration"
+        expect_error:
+          type: "ValueError"
+          message_contains: "Expected singleton"
+
+  - name:
+      "Duration - get_duration rejects an invalid date_value instead of silently
+      returning it"
+    steps:
+      - step: "Create a plain duration without any relative delta configured"
+        action: "create"
+        model: "duration"
+        save_as: "duration"
+        values:
+          name: "Invalid Date Value"
+          code: "DUR005"
+          number_of_days: 0
+
+      - step: "Calling get_duration with a malformed date_value must be rejected"
+        action: "call"
+        target: "duration"
+        method: "get_duration"
+        kwargs:
+          date_value: "not-a-valid-date"
+        expect_error:
+          type: "ValueError"
