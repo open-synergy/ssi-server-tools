@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+public_holiday_all_access,public_holiday - all,model_public_holiday,base.group_user,1,0,0,0
+public_holiday_admin_access,public_holiday - admin,model_public_holiday,base.group_system,1,1,1,1
+public_holiday_line_all_access,public_holiday.line - all,model_public_holiday_line,base.group_user,1,0,0,0
+public_holiday_line_admin_access,public_holiday.line - admin,model_public_holiday_line,base.group_system,1,1,1,1
+import_holiday_from_ics_all_access,import_holiday_from_ics - all,model_import_holiday_from_ics,base.group_user,1,0,0,0
+import_holiday_from_ics_admin_access,import_holiday_from_ics - admin,model_import_holiday_from_ics,base.group_system,1,1,1,1
