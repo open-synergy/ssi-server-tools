@@ -1,0 +1,280 @@
+scenarios:
+  - name: "Import two new records without id"
+    steps:
+      - step: "Create wizard with a file containing two bare records"
+        action: "create"
+        model: "import_xml"
+        save_as: "wizard"
+        values:
+          model_name: "res.partner"
+          file_name: "two_new.xml"
+          file_data: "PG9kb28+CjxkYXRhPgo8cmVjb3JkIG1vZGVsPSJyZXMucGFydG5lciI+CjxmaWVsZCBuYW1lPSJuYW1lIj5JbXBvcnQgWE1MIENvbnRhY3QgT25lPC9maWVsZD4KPC9yZWNvcmQ+CjxyZWNvcmQgbW9kZWw9InJlcy5wYXJ0bmVyIj4KPGZpZWxkIG5hbWU9Im5hbWUiPkltcG9ydCBYTUwgQ29udGFjdCBUd288L2ZpZWxkPgo8L3JlY29yZD4KPC9kYXRhPgo8L29kb28+Cg=="
+      - step: "Run the import"
+        action: "call"
+        target: "wizard"
+        method: "action_import"
+        asserts:
+          error_message:
+            type: "value"
+            operator: "contains"
+            expected: "Created: 2 record(s). Updated: 0 record(s)."
+      - step: "Both contacts were created"
+        action: "search"
+        model: "res.partner"
+        domain: [["name", "in", ["Import XML Contact One", "Import XML Contact Two"]]]
+        save_as: "created_contacts"
+        expect_count: 2
+
+  - name: "Re-import with same id updates the existing record"
+    steps:
+      - step: "First import creates the record"
+        action: "create"
+        model: "import_xml"
+        save_as: "wizard_v1"
+        values:
+          model_name: "res.partner"
+          file_name: "upsert_v1.xml"
+          file_data: "PG9kb28+CjxkYXRhPgo8cmVjb3JkIGlkPSJpbXBvcnRfeG1sX3Rlc3RfdXBzZXJ0IiBtb2RlbD0icmVzLnBhcnRuZXIiPgo8ZmllbGQgbmFtZT0ibmFtZSI+SW1wb3J0IFhNTCBVcHNlcnQgVjE8L2ZpZWxkPgo8L3JlY29yZD4KPC9kYXRhPgo8L29kb28+Cg=="
+      - step: "Run the first import"
+        action: "call"
+        target: "wizard_v1"
+        method: "action_import"
+        asserts:
+          error_message:
+            type: "value"
+            operator: "contains"
+            expected: "Created: 1 record(s). Updated: 0 record(s)."
+      - step: "Record was created once"
+        action: "search"
+        model: "res.partner"
+        domain: [["name", "=", "Import XML Upsert V1"]]
+        save_as: "partner_v1"
+        expect_count: 1
+      - step: "Second import reuses the same id"
+        action: "create"
+        model: "import_xml"
+        save_as: "wizard_v2"
+        values:
+          model_name: "res.partner"
+          file_name: "upsert_v2.xml"
+          file_data: "PG9kb28+CjxkYXRhPgo8cmVjb3JkIGlkPSJpbXBvcnRfeG1sX3Rlc3RfdXBzZXJ0IiBtb2RlbD0icmVzLnBhcnRuZXIiPgo8ZmllbGQgbmFtZT0ibmFtZSI+SW1wb3J0IFhNTCBVcHNlcnQgVjI8L2ZpZWxkPgo8L3JlY29yZD4KPC9kYXRhPgo8L29kb28+Cg=="
+      - step: "Run the second import"
+        action: "call"
+        target: "wizard_v2"
+        method: "action_import"
+        asserts:
+          error_message:
+            type: "value"
+            operator: "contains"
+            expected: "Created: 0 record(s). Updated: 1 record(s)."
+      - step: "Old name is gone"
+        action: "search"
+        model: "res.partner"
+        domain: [["name", "=", "Import XML Upsert V1"]]
+        save_as: "old_name_search"
+        expect_count: 0
+      - step: "New name exists on the SAME database id (no duplicate)"
+        action: "search"
+        model: "res.partner"
+        domain: [["name", "=", "Import XML Upsert V2"]]
+        save_as: "partner_v2"
+        expect_count: 1
+      - step: "Assert it is the same record that was first created"
+        action: "assert"
+        target: "partner_v2"
+        asserts:
+          id:
+            type: "value"
+            expected: "REC: partner_v1.id"
+
+  - name: "Field with ref resolves the Many2one"
+    steps:
+      - step: "Create wizard with a ref attribute pointing to an existing xml id"
+        action: "create"
+        model: "import_xml"
+        save_as: "wizard"
+        values:
+          model_name: "res.partner"
+          file_name: "ref_ok.xml"
+          file_data: "PG9kb28+CjxkYXRhPgo8cmVjb3JkIG1vZGVsPSJyZXMucGFydG5lciI+CjxmaWVsZCBuYW1lPSJuYW1lIj5JbXBvcnQgWE1MIFJlZiBDb250YWN0PC9maWVsZD4KPGZpZWxkIG5hbWU9ImNvdW50cnlfaWQiIHJlZj0iYmFzZS5pZCIvPgo8L3JlY29yZD4KPC9kYXRhPgo8L29kb28+Cg=="
+      - step: "Run the import"
+        action: "call"
+        target: "wizard"
+        method: "action_import"
+        asserts:
+          error_message:
+            type: "value"
+            operator: "contains"
+            expected: "Created: 1 record(s). Updated: 0 record(s)."
+      - step: "country_id was resolved from the ref attribute"
+        action: "search"
+        model: "res.partner"
+        domain: [["name", "=", "Import XML Ref Contact"]]
+        save_as: "ref_contact"
+        expect_count: 1
+      - step: "Assert country_id"
+        action: "assert"
+        target: "ref_contact"
+        asserts:
+          country_id:
+            type: "m2o"
+            expected_xml_id: "base.id"
+
+  - name: "Field with eval parses a Python literal"
+    steps:
+      - step: "Create wizard with an eval attribute containing a list literal"
+        action: "create"
+        model: "import_xml"
+        save_as: "wizard"
+        values:
+          model_name: "res.partner"
+          file_name: "eval_list.xml"
+          file_data: "PG9kb28+CjxkYXRhPgo8cmVjb3JkIG1vZGVsPSJyZXMucGFydG5lciI+CjxmaWVsZCBuYW1lPSJuYW1lIj5JbXBvcnQgWE1MIEV2YWwgQ29udGFjdDwvZmllbGQ+CjxmaWVsZCBuYW1lPSJjYXRlZ29yeV9pZCIgZXZhbD0iWyg2LCAwLCBbXSldIi8+CjwvcmVjb3JkPgo8L2RhdGE+Cjwvb2Rvbz4K"
+      - step: "Run the import"
+        action: "call"
+        target: "wizard"
+        method: "action_import"
+        asserts:
+          error_message:
+            type: "value"
+            operator: "contains"
+            expected: "Created: 1 record(s). Updated: 0 record(s)."
+      - step: "Record was created (eval was parsed as a Python list, not text)"
+        action: "search"
+        model: "res.partner"
+        domain: [["name", "=", "Import XML Eval Contact"]]
+        save_as: "eval_contact"
+        expect_count: 1
+      - step: "Assert category_id command list was applied"
+        action: "assert"
+        target: "eval_contact"
+        asserts:
+          category_id:
+            type: "m2m"
+            check: "count"
+            expected_count: 0
+
+  - name: "Boolean field coerces text 1 to True and other text to False"
+    steps:
+      - step: "Create wizard with two boolean variants"
+        action: "create"
+        model: "import_xml"
+        save_as: "wizard"
+        values:
+          model_name: "res.partner"
+          file_name: "bool_coerce.xml"
+          file_data: "PG9kb28+CjxkYXRhPgo8cmVjb3JkIG1vZGVsPSJyZXMucGFydG5lciI+CjxmaWVsZCBuYW1lPSJuYW1lIj5JbXBvcnQgWE1MIEJvb2wgVHJ1ZTwvZmllbGQ+CjxmaWVsZCBuYW1lPSJpc19jb21wYW55Ij4xPC9maWVsZD4KPC9yZWNvcmQ+CjxyZWNvcmQgbW9kZWw9InJlcy5wYXJ0bmVyIj4KPGZpZWxkIG5hbWU9Im5hbWUiPkltcG9ydCBYTUwgQm9vbCBGYWxzZTwvZmllbGQ+CjxmaWVsZCBuYW1lPSJpc19jb21wYW55Ij5ub3BlPC9maWVsZD4KPC9yZWNvcmQ+CjwvZGF0YT4KPC9vZG9vPgo="
+      - step: "Run the import"
+        action: "call"
+        target: "wizard"
+        method: "action_import"
+        asserts:
+          error_message:
+            type: "value"
+            operator: "contains"
+            expected: "Created: 2 record(s). Updated: 0 record(s)."
+      - step: "Fetch the '1' variant"
+        action: "search"
+        model: "res.partner"
+        domain: [["name", "=", "Import XML Bool True"]]
+        save_as: "partner_true"
+        expect_count: 1
+      - step: "Fetch the other-text variant"
+        action: "search"
+        model: "res.partner"
+        domain: [["name", "=", "Import XML Bool False"]]
+        save_as: "partner_false"
+        expect_count: 1
+      - step: "Assert is_company was coerced to True"
+        action: "assert"
+        target: "partner_true"
+        asserts:
+          is_company:
+            type: "value"
+            expected: true
+      - step: "Assert is_company was coerced to False"
+        action: "assert"
+        target: "partner_false"
+        asserts:
+          is_company:
+            type: "value"
+            expected: false
+
+  - name: "Invalid XML file reports a parse error and creates nothing"
+    steps:
+      - step: "Create wizard with a non-XML file"
+        action: "create"
+        model: "import_xml"
+        save_as: "wizard"
+        values:
+          model_name: "res.partner"
+          file_name: "invalid.xml"
+          file_data: "dGhpcyBpcyBub3QgeG1sIGNvbnRlbnQgYXQgYWxsICEhIQ=="
+      - step: "Run the import"
+        action: "call"
+        target: "wizard"
+        method: "action_import"
+        asserts:
+          error_message:
+            type: "value"
+            operator: "contains"
+            expected: "Error parsing XML file:"
+
+  - name: "Unknown ref reports a per-row error but the sibling record still imports"
+    steps:
+      - step: "Create wizard with one good record and one with a dangling ref"
+        action: "create"
+        model: "import_xml"
+        save_as: "wizard"
+        values:
+          model_name: "res.partner"
+          file_name: "bad_ref.xml"
+          file_data: "PG9kb28+CjxkYXRhPgo8cmVjb3JkIG1vZGVsPSJyZXMucGFydG5lciI+CjxmaWVsZCBuYW1lPSJuYW1lIj5JbXBvcnQgWE1MIFNpYmxpbmcgT0s8L2ZpZWxkPgo8L3JlY29yZD4KPHJlY29yZCBtb2RlbD0icmVzLnBhcnRuZXIiPgo8ZmllbGQgbmFtZT0ibmFtZSI+SW1wb3J0IFhNTCBCYWQgUmVmPC9maWVsZD4KPGZpZWxkIG5hbWU9ImNvdW50cnlfaWQiIHJlZj0iX19leHBvcnRfXy5kb2VzX25vdF9leGlzdF94eXoiLz4KPC9yZWNvcmQ+CjwvZGF0YT4KPC9vZG9vPgo="
+      - step: "Run the import"
+        action: "call"
+        target: "wizard"
+        method: "action_import"
+        asserts:
+          error_message:
+            type: "value"
+            operator: "contains"
+            expected: "ref '__export__.does_not_exist_xyz' not found."
+      - step: "Sibling record without the bad ref was still created"
+        action: "search"
+        model: "res.partner"
+        domain: [["name", "=", "Import XML Sibling OK"]]
+        save_as: "sibling_ok"
+        expect_count: 1
+      - step: "Record with the bad ref was still created (missing field only)"
+        action: "search"
+        model: "res.partner"
+        domain: [["name", "=", "Import XML Bad Ref"]]
+        save_as: "bad_ref_contact"
+        expect_count: 1
+
+  - name: "Unknown model on a record reports a per-row error, not a hard failure"
+    steps:
+      - step:
+          "Create wizard with one record on a real model and one on an unknown model"
+        action: "create"
+        model: "import_xml"
+        save_as: "wizard"
+        values:
+          model_name: "res.partner"
+          file_name: "bad_model.xml"
+          file_data: "PG9kb28+CjxkYXRhPgo8cmVjb3JkIG1vZGVsPSJyZXMucGFydG5lciI+CjxmaWVsZCBuYW1lPSJuYW1lIj5JbXBvcnQgWE1MIEdvb2QgTW9kZWw8L2ZpZWxkPgo8L3JlY29yZD4KPHJlY29yZCBtb2RlbD0iZG9lcy5ub3QuZXhpc3QubW9kZWwiPgo8ZmllbGQgbmFtZT0ibmFtZSI+SW1wb3J0IFhNTCBCYWQgTW9kZWw8L2ZpZWxkPgo8L3JlY29yZD4KPC9kYXRhPgo8L29kb28+Cg=="
+      - step: "Run the import"
+        action: "call"
+        target: "wizard"
+        method: "action_import"
+        asserts:
+          error_message:
+            type: "value"
+            operator: "contains"
+            expected: "model 'does.not.exist.model' not found."
+      - step: "Record on the real model was still created"
+        action: "search"
+        model: "res.partner"
+        domain: [["name", "=", "Import XML Good Model"]]
+        save_as: "good_model_contact"
+        expect_count: 1
