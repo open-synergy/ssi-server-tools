@@ -1,0 +1,86 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_custom_system_parameter
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_custom_system_parameter
+#: model:ir.model.fields,field_description:ssi_custom_system_parameter.field_custom_system_parameter__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model:ir.model.fields,field_description:ssi_custom_system_parameter.field_custom_system_parameter__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model:ir.actions.act_window,name:ssi_custom_system_parameter.custom_system_parameter_action
+#: model:ir.ui.menu,name:ssi_custom_system_parameter.custom_system_parameter_menu
+#: model_terms:ir.ui.view,arch_db:ssi_custom_system_parameter.custom_system_parameter_view_form
+msgid "Custom Parameters"
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model:ir.model,name:ssi_custom_system_parameter.model_custom_system_parameter
+msgid "Custom System Parameter"
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model:ir.model.fields,field_description:ssi_custom_system_parameter.field_custom_system_parameter__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model:ir.model.fields,field_description:ssi_custom_system_parameter.field_custom_system_parameter__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model:ir.model.fields,field_description:ssi_custom_system_parameter.field_custom_system_parameter__key
+msgid "Key"
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model:ir.model.constraint,message:ssi_custom_system_parameter.constraint_custom_system_parameter_key_uniq
+msgid "Key must be unique."
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model:ir.model.fields,field_description:ssi_custom_system_parameter.field_custom_system_parameter__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model:ir.model.fields,field_description:ssi_custom_system_parameter.field_custom_system_parameter__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model_terms:ir.ui.view,arch_db:ssi_custom_system_parameter.custom_system_parameter_view_search
+msgid "Search"
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model:ir.model.fields,field_description:ssi_custom_system_parameter.field_custom_system_parameter__value
+msgid "Text"
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model:ir.model.fields,help:ssi_custom_system_parameter.field_custom_system_parameter__key
+msgid "Unique identifier used to look up this parameter's value."
+msgstr ""
+
+#. module: ssi_custom_system_parameter
+#: model:ir.model.fields,help:ssi_custom_system_parameter.field_custom_system_parameter__value
+msgid "Value stored for this parameter's key."
+msgstr ""
