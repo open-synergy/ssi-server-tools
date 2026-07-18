@@ -26,6 +26,7 @@ addon | version | maintainers | summary
 [ssi_custom_system_parameter](ssi_custom_system_parameter/) | 19.0.1.0.0 |  | Custom System Parameter
 [ssi_duration](ssi_duration/) | 19.0.1.0.0 |  | Duration
 [ssi_frequency](ssi_frequency/) | 19.0.1.0.0 |  | Frequency
+[ssi_import_xml](ssi_import_xml/) | 19.0.1.0.0 |  | Import XML
 [ssi_public_holiday](ssi_public_holiday/) | 19.0.1.0.0 |  | Public Holiday
 
 [//]: # (end addons)
