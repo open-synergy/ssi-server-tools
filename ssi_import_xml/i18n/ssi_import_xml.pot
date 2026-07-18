@@ -1,0 +1,176 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_import_xml
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_import_xml
+#: model_terms:ir.ui.view,arch_db:ssi_import_xml.import_xml_view_form
+msgid "Close"
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,field_description:ssi_import_xml.field_import_xml__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,field_description:ssi_import_xml.field_import_xml__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_import_xml
+#. odoo-python
+#: code:addons/ssi_import_xml/wizards/import_xml.py:0
+msgid "Created: %(created)s record(s). Updated: %(updated)s record(s)."
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,field_description:ssi_import_xml.field_import_xml__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_import_xml
+#. odoo-python
+#: code:addons/ssi_import_xml/wizards/import_xml.py:0
+msgid "Error parsing XML file: %(error)s"
+msgstr ""
+
+#. module: ssi_import_xml
+#. odoo-python
+#: code:addons/ssi_import_xml/wizards/import_xml.py:0
+msgid "Errors encountered:"
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,field_description:ssi_import_xml.field_import_xml__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,field_description:ssi_import_xml.field_import_xml__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_import_xml
+#: model_terms:ir.ui.view,arch_db:ssi_import_xml.import_xml_view_form
+msgid "Import"
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model,name:ssi_import_xml.model_import_xml
+msgid "Import Data from XML"
+msgstr ""
+
+#. module: ssi_import_xml
+#. odoo-javascript
+#: code:addons/ssi_import_xml/static/src/import_xml_menu/import_xml_menu.esm.js:0
+#: code:addons/ssi_import_xml/static/src/import_xml_menu/import_xml_menu.xml:0
+msgid "Import XML"
+msgstr ""
+
+#. module: ssi_import_xml
+#: model_terms:ir.ui.view,arch_db:ssi_import_xml.import_xml_view_form
+msgid "Import from XML"
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,field_description:ssi_import_xml.field_import_xml__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,field_description:ssi_import_xml.field_import_xml__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,field_description:ssi_import_xml.field_import_xml__error_message
+#: model_terms:ir.ui.view,arch_db:ssi_import_xml.import_xml_view_form
+msgid "Messages"
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,field_description:ssi_import_xml.field_import_xml__model_name
+msgid "Model"
+msgstr ""
+
+#. module: ssi_import_xml
+#. odoo-python
+#: code:addons/ssi_import_xml/wizards/import_xml.py:0
+msgid "Model '%(model)s' not found."
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,help:ssi_import_xml.field_import_xml__file_name
+msgid ""
+"Original name of the uploaded XML file, kept so the binary widget can offer "
+"it back for download."
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,help:ssi_import_xml.field_import_xml__error_message
+msgid ""
+"Report produced after running the import: number of records created/updated,"
+" and one line per row that failed."
+msgstr ""
+
+#. module: ssi_import_xml
+#. odoo-python
+#: code:addons/ssi_import_xml/wizards/import_xml.py:0
+msgid "Row %(row)s, field '%(field)s': eval error: %(error)s"
+msgstr ""
+
+#. module: ssi_import_xml
+#. odoo-python
+#: code:addons/ssi_import_xml/wizards/import_xml.py:0
+msgid "Row %(row)s, field '%(field)s': ref '%(ref)s' not found."
+msgstr ""
+
+#. module: ssi_import_xml
+#. odoo-python
+#: code:addons/ssi_import_xml/wizards/import_xml.py:0
+msgid "Row %(row)s: %(error)s"
+msgstr ""
+
+#. module: ssi_import_xml
+#. odoo-python
+#: code:addons/ssi_import_xml/wizards/import_xml.py:0
+msgid "Row %(row)s: model '%(model)s' not found."
+msgstr ""
+
+#. module: ssi_import_xml
+#. odoo-python
+#: code:addons/ssi_import_xml/wizards/import_xml.py:0
+msgid "Target model is unknown. Please reload and try again."
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,help:ssi_import_xml.field_import_xml__model_name
+msgid ""
+"Technical name of the target model the uploaded XML file will be imported "
+"into. Filled automatically from the list/form view the wizard was opened "
+"from."
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,field_description:ssi_import_xml.field_import_xml__file_data
+#: model_terms:ir.ui.view,arch_db:ssi_import_xml.import_xml_view_form
+msgid "XML File"
+msgstr ""
+
+#. module: ssi_import_xml
+#: model:ir.model.fields,help:ssi_import_xml.field_import_xml__file_data
+msgid ""
+"XML file to import. Must contain <record> elements, either wrapped in "
+"<odoo>/<data> or as bare elements."
+msgstr ""
