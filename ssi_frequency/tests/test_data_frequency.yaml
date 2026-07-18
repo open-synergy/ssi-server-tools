@@ -1,0 +1,172 @@
+scenarios:
+  - name: "Create daily frequency rule"
+    steps:
+      - step: "Create a daily frequency rule"
+        action: "create"
+        model: "frequency"
+        save_as: "freq"
+        values:
+          name: "Daily Frequency"
+          code: "FREQ001"
+          interval: 1
+          interval_type: "daily"
+
+      - step: "Assert daily frequency created"
+        action: "assert"
+        target: "freq"
+        asserts:
+          id:
+            type: "value"
+            operator: "is_truthy"
+          name:
+            type: "value"
+            expected: "Daily Frequency"
+          interval:
+            type: "value"
+            expected: 1
+          interval_type:
+            type: "value"
+            expected: "daily"
+
+  - name: "Edit frequency rule name"
+    steps:
+      - step: "Create a weekly frequency rule"
+        action: "create"
+        model: "frequency"
+        save_as: "freq"
+        values:
+          name: "Weekly Frequency"
+          code: "FREQ002"
+          interval: 1
+          interval_type: "weekly"
+
+      - step: "Update name"
+        action: "write"
+        target: "freq"
+        values:
+          name: "Weekly Frequency Updated"
+
+      - step: "Assert name updated"
+        action: "assert"
+        target: "freq"
+        asserts:
+          name:
+            type: "value"
+            expected: "Weekly Frequency Updated"
+
+  - name: "Delete frequency rule"
+    steps:
+      - step: "Create a frequency rule to be deleted"
+        action: "create"
+        model: "frequency"
+        save_as: "freq"
+        values:
+          name: "To Be Deleted"
+          code: "FREQ003"
+          interval: 1
+          interval_type: "daily"
+
+      - step: "Delete the frequency rule"
+        action: "unlink"
+        target: "freq"
+
+      - step: "Verify the frequency rule is gone"
+        action: "search"
+        model: "frequency"
+        domain: [["code", "=", "FREQ003"]]
+        save_as: "result"
+        expect_count: 0
+
+  - name: "Weekly frequency rule stores weekday booleans"
+    steps:
+      - step: "Create a weekly frequency rule with Monday and Friday active"
+        action: "create"
+        model: "frequency"
+        save_as: "freq"
+        values:
+          name: "Weekly Mon-Fri"
+          code: "FREQ004"
+          interval: 1
+          interval_type: "weekly"
+          use_byweekday: true
+          mo: true
+          tu: false
+          we: false
+          th: false
+          fr: true
+          sa: false
+          su: false
+
+      - step: "Assert weekday booleans stored as configured"
+        action: "assert"
+        target: "freq"
+        asserts:
+          use_byweekday:
+            type: "value"
+            expected: true
+          mo:
+            type: "value"
+            expected: true
+          fr:
+            type: "value"
+            expected: true
+          sa:
+            type: "value"
+            expected: false
+
+  - name: "Monthly frequency rule stores dec field (bug 1 field rename)"
+    steps:
+      - step: "Create a monthly frequency rule with December active"
+        action: "create"
+        model: "frequency"
+        save_as: "freq"
+        values:
+          name: "Monthly December"
+          code: "FREQ005"
+          interval: 1
+          interval_type: "monthly"
+          use_bymonth: true
+          dec: true
+
+      - step: "Assert the dec field is stored (renamed for the bug 1 fix)"
+        action: "assert"
+        target: "freq"
+        asserts:
+          use_bymonth:
+            type: "value"
+            expected: true
+          dec:
+            type: "value"
+            expected: true
+
+  - name: "Occurrence position outside -366..366 is rejected"
+    steps:
+      - step: "Create a rule with an out-of-range set_pos must fail"
+        action: "create"
+        model: "frequency"
+        expect_error:
+          type: "UserError"
+          message_contains: "Position must be between -366 and 366"
+        values:
+          name: "Invalid Position"
+          code: "FREQ006"
+          interval: 1
+          interval_type: "monthly"
+          use_setpos: true
+          set_pos: 400
+
+  - name: "Day of month outside 1..31 is rejected"
+    steps:
+      - step: "Create a rule with an out-of-range month_day must fail"
+        action: "create"
+        model: "frequency"
+        expect_error:
+          type: "UserError"
+          message_contains: "Day of Month must be between 1 and 31"
+        values:
+          name: "Invalid Month Day"
+          code: "FREQ007"
+          interval: 1
+          interval_type: "monthly"
+          use_bymonthday: true
+          month_day: 45

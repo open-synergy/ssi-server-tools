@@ -1,0 +1,95 @@
+scenarios:
+  - name: "Create frequency set with a linked frequency rule"
+    steps:
+      - step: "Create a frequency rule for the set"
+        action: "create"
+        model: "frequency"
+        save_as: "freq"
+        values:
+          name: "Daily For Set"
+          code: "FSETFREQ001"
+          interval: 1
+          interval_type: "daily"
+
+      - step: "Create a frequency set referencing the rule"
+        action: "create"
+        model: "frequency_set"
+        save_as: "freq_set"
+        values:
+          name: "Daily Set"
+          code: "FSET001"
+          schedule_days: 30
+          buffer_early: 2
+          buffer_late: 2
+          frequency_ids:
+            - "REC: freq.id"
+
+      - step: "Assert frequency set created"
+        action: "assert"
+        target: "freq_set"
+        asserts:
+          id:
+            type: "value"
+            operator: "is_truthy"
+          name:
+            type: "value"
+            expected: "Daily Set"
+          schedule_days:
+            type: "value"
+            expected: 30
+
+      - step: "Assert linked frequency rule is present"
+        action: "assert"
+        target: "freq_set"
+        asserts:
+          frequency_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: freq"
+
+  - name: "Edit frequency set schedule_days"
+    steps:
+      - step: "Create a frequency set"
+        action: "create"
+        model: "frequency_set"
+        save_as: "freq_set"
+        values:
+          name: "Editable Set"
+          code: "FSET002"
+          schedule_days: 10
+
+      - step: "Update schedule_days"
+        action: "write"
+        target: "freq_set"
+        values:
+          schedule_days: 45
+
+      - step: "Assert schedule_days updated"
+        action: "assert"
+        target: "freq_set"
+        asserts:
+          schedule_days:
+            type: "value"
+            expected: 45
+
+  - name: "Delete frequency set"
+    steps:
+      - step: "Create a frequency set to be deleted"
+        action: "create"
+        model: "frequency_set"
+        save_as: "freq_set"
+        values:
+          name: "To Be Deleted"
+          code: "FSET003"
+
+      - step: "Delete the frequency set"
+        action: "unlink"
+        target: "freq_set"
+
+      - step: "Verify the frequency set is gone"
+        action: "search"
+        model: "frequency_set"
+        domain: [["code", "=", "FSET003"]]
+        save_as: "result"
+        expect_count: 0
