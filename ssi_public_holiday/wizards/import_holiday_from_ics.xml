@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="import_holiday_from_ics_view_form" model="ir.ui.view">
+        <field name="name">import_holiday_from_ics - form</field>
+        <field name="model">import_holiday_from_ics</field>
+        <field name="arch" type="xml">
+            <form string="Import ics">
+                <p class="oe_grey">
+                    Select *.ics file to import holidays
+                </p>
+                <group>
+                    <field name="ics_file_name" readonly="1" invisible="1" />
+                    <field name="ics_file" filename="ics_file_name" widget="binary" />
+                </group>
+                <footer>
+                    <button
+                        name="import_ics"
+                        string="Import"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="import_holiday_from_ics_action" model="ir.actions.act_window">
+        <field name="name">Import from ics</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">import_holiday_from_ics</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="public_holiday_view_list" model="ir.ui.view">
+        <field name="name">public_holiday - list</field>
+        <field name="model">public_holiday</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="year" />
+                <field name="country_id" />
+            </list>
+        </field>
+    </record>
+
+    <record id="public_holiday_view_form" model="ir.ui.view">
+        <field name="name">public_holiday - form</field>
+        <field name="model">public_holiday</field>
+        <field name="arch" type="xml">
+            <form>
+                <group name="header1" colspan="4" col="2">
+                    <field name="year" options="{'format':0}" />
+                    <field name="country_id" />
+                </group>
+                <notebook>
+                    <page name="public_holiday" string="Public Holidays">
+                        <group name="public_holiday_1">
+                            <button
+                                name="%(import_holiday_from_ics_action)d"
+                                string="Import from ics"
+                                type="action"
+                                class="btn-primary"
+                                icon="fa-download"
+                                colspan="4"
+                            />
+                        </group>
+                        <group name="public_holiday_2">
+                            <field name="line_ids" nolabel="1">
+                                <list editable="top">
+                                    <field name="date" />
+                                    <field name="name" />
+                                    <field
+                                        name="state_ids"
+                                        widget="many2many_tags"
+                                        domain="[('country_id','=',parent.country_id)]"
+                                    />
+                                    <field name="variable" />
+                                </list>
+                            </field>
+                        </group>
+                    </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+
+    <record id="public_holiday_action" model="ir.actions.act_window">
+        <field name="name">Public Holidays</field>
+        <field name="res_model">public_holiday</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="public_holiday_menu"
+        parent="resource.menu_resource_config"
+        action="public_holiday_action"
+        sequence="20"
+    />
+</odoo>

@@ -1,0 +1,248 @@
+scenarios:
+  - name: "Create public holiday"
+    steps:
+      - step: "Create public holiday year 2101"
+        action: "create"
+        model: "public_holiday"
+        save_as: "holiday"
+        values:
+          year: 2101
+      - step: "Assert public holiday created"
+        action: "assert"
+        target: "holiday"
+        asserts:
+          id:
+            type: "value"
+            operator: "is_truthy"
+          year:
+            type: "value"
+            expected: 2101
+
+  - name: "Write public holiday year"
+    steps:
+      - step: "Create public holiday year 2102"
+        action: "create"
+        model: "public_holiday"
+        save_as: "holiday_write"
+        values:
+          year: 2102
+      - step: "Update year to 2103"
+        action: "write"
+        target: "holiday_write"
+        values:
+          year: 2103
+      - step: "Assert year updated"
+        action: "assert"
+        target: "holiday_write"
+        asserts:
+          year:
+            type: "value"
+            expected: 2103
+
+  - name: "Delete public holiday"
+    steps:
+      - step: "Create public holiday year 2104"
+        action: "create"
+        model: "public_holiday"
+        save_as: "holiday_delete"
+        values:
+          year: 2104
+      - step: "Delete public holiday"
+        action: "unlink"
+        target: "holiday_delete"
+      - step: "Verify public holiday deleted"
+        action: "search"
+        model: "public_holiday"
+        domain: [["year", "=", 2104]]
+        save_as: "deleted_result"
+        expect_count: 0
+
+  - name: "Create holiday year with lines"
+    steps:
+      - step: "Create public holiday year 2105"
+        action: "create"
+        model: "public_holiday"
+        save_as: "holiday_year"
+        values:
+          year: 2105
+
+      - step: "Create holiday line - New Year"
+        action: "create"
+        model: "public_holiday.line"
+        save_as: "holiday_line"
+        values:
+          name: "New Year 2105"
+          date: "2105-01-01"
+          year_id: "REC: holiday_year.id"
+
+      - step: "Assert holiday line created"
+        action: "assert"
+        target: "holiday_line"
+        asserts:
+          name:
+            type: "value"
+            expected: "New Year 2105"
+          year_id:
+            type: "m2o"
+            expected: "REC: holiday_year"
+
+      - step: "Create second holiday line - Independence Day"
+        action: "create"
+        model: "public_holiday.line"
+        save_as: "holiday_line2"
+        values:
+          name: "Independence Day 2105"
+          date: "2105-08-17"
+          year_id: "REC: holiday_year.id"
+
+      - step: "Assert holiday year has two lines"
+        action: "assert"
+        target: "holiday_year"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+
+  - name: "Compute display_name without country is a plain year string"
+    steps:
+      - step: "Create public holiday year 2106 without country"
+        action: "create"
+        model: "public_holiday"
+        save_as: "holiday_no_country"
+        values:
+          year: 2106
+      - step: "Assert display_name is the year as a string"
+        action: "assert"
+        target: "holiday_no_country"
+        asserts:
+          display_name:
+            type: "value"
+            expected: "2106"
+
+  - name: "Compute display_name with country includes the country name"
+    steps:
+      - step: "Create public holiday year 2107 with country Indonesia"
+        action: "create"
+        model: "public_holiday"
+        save_as: "holiday_with_country"
+        values:
+          year: 2107
+          country_id: "base.id"
+      - step: "Assert display_name combines year and country name"
+        action: "assert"
+        target: "holiday_with_country"
+        asserts:
+          display_name:
+            type: "value"
+            expected: "2107 (Indonesia)"
+
+  - name: "Reject duplicate public holiday for the same year without country"
+    steps:
+      - step: "Create first public holiday year 2108"
+        action: "create"
+        model: "public_holiday"
+        save_as: "holiday_dup_1"
+        values:
+          year: 2108
+      - step: "Create duplicate public holiday year 2108 must be rejected"
+        action: "create"
+        model: "public_holiday"
+        expect_error:
+          type: "UserError"
+          message_contains: "Duplicate public holiday"
+        values:
+          year: 2108
+
+  - name: "Reject duplicate public holiday for the same year and country"
+    steps:
+      - step: "Create first public holiday year 2109 with country Indonesia"
+        action: "create"
+        model: "public_holiday"
+        save_as: "holiday_dup_country_1"
+        values:
+          year: 2109
+          country_id: "base.id"
+      - step:
+          "Create duplicate public holiday year 2109 with country Indonesia must be
+          rejected"
+        action: "create"
+        model: "public_holiday"
+        expect_error:
+          type: "UserError"
+          message_contains: "Duplicate public holiday"
+        values:
+          year: 2109
+          country_id: "base.id"
+
+  - name: "Create two public holidays in a single multi-record create call"
+    steps:
+      - step: "Get an empty public_holiday recordset to call create() on"
+        action: "search"
+        model: "public_holiday"
+        domain: [["year", "=", -1]]
+        save_as: "model_probe"
+        expect_count: 0
+
+      - step:
+          "Call create() once with two vals dicts (proves _check_year no longer crashes
+          on ensure_one())"
+        action: "call"
+        target: "model_probe"
+        method: "create"
+        args:
+          - - year: 2110
+            - year: 2111
+
+      - step: "Verify both records were created by the single call"
+        action: "search"
+        model: "public_holiday"
+        domain: [["year", "in", [2110, 2111]]]
+        save_as: "batch_created"
+        expect_count: 2
+
+  - name: "Reject holiday line dated outside its calendar year"
+    steps:
+      - step: "Create public holiday year 2112"
+        action: "create"
+        model: "public_holiday"
+        save_as: "holiday_year_header"
+        values:
+          year: 2112
+      - step: "Create holiday line dated in a different year must be rejected"
+        action: "create"
+        model: "public_holiday.line"
+        expect_error:
+          type: "UserError"
+          message_contains: "not in the same year"
+        values:
+          name: "Wrong Year Line"
+          date: "2113-01-01"
+          year_id: "REC: holiday_year_header.id"
+
+  - name: "Reject duplicate holiday line without state on the same date"
+    steps:
+      - step: "Create public holiday year 2114"
+        action: "create"
+        model: "public_holiday"
+        save_as: "holiday_year_line_dup"
+        values:
+          year: 2114
+      - step: "Create first holiday line on 2114-01-01"
+        action: "create"
+        model: "public_holiday.line"
+        save_as: "holiday_line_first"
+        values:
+          name: "First Line 2114"
+          date: "2114-01-01"
+          year_id: "REC: holiday_year_line_dup.id"
+      - step: "Create duplicate holiday line on the same date must be rejected"
+        action: "create"
+        model: "public_holiday.line"
+        expect_error:
+          type: "UserError"
+          message_contains: "Duplicate public holiday"
+        values:
+          name: "Duplicate Line 2114"
+          date: "2114-01-01"
+          year_id: "REC: holiday_year_line_dup.id"
