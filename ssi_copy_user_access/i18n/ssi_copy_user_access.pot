@@ -1,0 +1,81 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_copy_user_access
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_copy_user_access
+#: model_terms:ir.ui.view,arch_db:ssi_copy_user_access.copy_user_access_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: ssi_copy_user_access
+#: model_terms:ir.ui.view,arch_db:ssi_copy_user_access.copy_user_access_view_form
+msgid "Copy"
+msgstr ""
+
+#. module: ssi_copy_user_access
+#: model_terms:ir.ui.view,arch_db:ssi_copy_user_access.copy_user_access_view_form
+msgid "Copy Access Right From User"
+msgstr ""
+
+#. module: ssi_copy_user_access
+#: model:ir.actions.act_window,name:ssi_copy_user_access.copy_user_access_action
+msgid "Copy User Access"
+msgstr ""
+
+#. module: ssi_copy_user_access
+#: model:ir.model.fields,field_description:ssi_copy_user_access.field_copy_user_access__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_copy_user_access
+#: model:ir.model.fields,field_description:ssi_copy_user_access.field_copy_user_access__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_copy_user_access
+#: model:ir.model.fields,field_description:ssi_copy_user_access.field_copy_user_access__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_copy_user_access
+#: model:ir.model.fields,field_description:ssi_copy_user_access.field_copy_user_access__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_copy_user_access
+#: model:ir.model.fields,field_description:ssi_copy_user_access.field_copy_user_access__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_copy_user_access
+#: model:ir.model.fields,field_description:ssi_copy_user_access.field_copy_user_access__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_copy_user_access
+#: model:ir.model.fields,help:ssi_copy_user_access.field_copy_user_access__user_id
+msgid ""
+"Source user whose access groups will be copied to the users selected in the "
+"list."
+msgstr ""
+
+#. module: ssi_copy_user_access
+#: model:ir.model.fields,field_description:ssi_copy_user_access.field_copy_user_access__user_id
+msgid "User"
+msgstr ""
+
+#. module: ssi_copy_user_access
+#: model:ir.model,name:ssi_copy_user_access.model_copy_user_access
+msgid "Wizard Copy User Access"
+msgstr ""
