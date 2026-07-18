@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="ssi_import_xml.ImportXmlMenu">
+        <DropdownItem class="'o_import_xml_menu'" onSelected.bind="onClickImportXml">
+            <i class="fa fa-fw fa-file-code-o me-1" />Import XML
+        </DropdownItem>
+    </t>
+
+</templates>
