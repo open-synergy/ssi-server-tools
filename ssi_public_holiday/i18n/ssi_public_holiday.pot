@@ -1,0 +1,213 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_public_holiday
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday__year
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday_line__year_id
+msgid "Calendar Year"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,help:ssi_public_holiday.field_public_holiday_line__date
+msgid "Calendar date this holiday falls on."
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,help:ssi_public_holiday.field_public_holiday__year
+msgid "Calendar year this set of public holidays applies to."
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model_terms:ir.ui.view,arch_db:ssi_public_holiday.import_holiday_from_ics_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,help:ssi_public_holiday.field_public_holiday_line__variable
+msgid ""
+"Check if this holiday's date is not fixed and may change from year to year "
+"(e.g. holidays following a lunar calendar)."
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,help:ssi_public_holiday.field_public_holiday__display_name
+msgid ""
+"Computed label combining the calendar year and, when set, the country name."
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday__country_id
+msgid "Country"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,help:ssi_public_holiday.field_public_holiday_line__state_ids
+msgid ""
+"Country states this holiday applies to. Leave empty so it applies to every "
+"state of the parent holiday's country."
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,help:ssi_public_holiday.field_public_holiday__country_id
+msgid ""
+"Country this set of public holidays applies to. Leave empty so it applies "
+"regardless of country."
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_import_holiday_from_ics__create_uid
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday__create_uid
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_import_holiday_from_ics__create_date
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday__create_date
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday_line__date
+msgid "Date"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday_line__variable
+msgid "Date may change"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_import_holiday_from_ics__display_name
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_import_holiday_from_ics__ics_file_name
+msgid "File Name"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday__line_ids
+msgid "Holiday Dates"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,help:ssi_public_holiday.field_import_holiday_from_ics__ics_file
+msgid "ICS (iCalendar) file whose events will be imported as holiday lines."
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_import_holiday_from_ics__id
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday__id
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday_line__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model_terms:ir.ui.view,arch_db:ssi_public_holiday.import_holiday_from_ics_view_form
+msgid "Import"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model,name:ssi_public_holiday.model_import_holiday_from_ics
+msgid "Import Holiday From ICS"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.actions.act_window,name:ssi_public_holiday.import_holiday_from_ics_action
+#: model_terms:ir.ui.view,arch_db:ssi_public_holiday.public_holiday_view_form
+msgid "Import from ics"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model_terms:ir.ui.view,arch_db:ssi_public_holiday.import_holiday_from_ics_view_form
+msgid "Import ics"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,help:ssi_public_holiday.field_public_holiday__line_ids
+msgid "Individual holiday dates that belong to this calendar year."
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,help:ssi_public_holiday.field_public_holiday_line__name
+msgid "Label of the holiday, e.g. the name of the observed event."
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_import_holiday_from_ics__write_uid
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday__write_uid
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_import_holiday_from_ics__write_date
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday__write_date
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday__display_name
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday_line__name
+msgid "Name"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,help:ssi_public_holiday.field_import_holiday_from_ics__ics_file_name
+msgid ""
+"Original file name of the uploaded ICS file, used to validate its extension."
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model,name:ssi_public_holiday.model_public_holiday
+msgid "Public Holiday"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model,name:ssi_public_holiday.model_public_holiday_line
+msgid "Public Holiday Line"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.actions.act_window,name:ssi_public_holiday.public_holiday_action
+#: model:ir.ui.menu,name:ssi_public_holiday.public_holiday_menu
+#: model_terms:ir.ui.view,arch_db:ssi_public_holiday.public_holiday_view_form
+msgid "Public Holidays"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,help:ssi_public_holiday.field_public_holiday_line__year_id
+msgid "Public holiday calendar year this line belongs to."
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_public_holiday_line__state_ids
+msgid "Related States"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model_terms:ir.ui.view,arch_db:ssi_public_holiday.import_holiday_from_ics_view_form
+msgid "Select *.ics file to import holidays"
+msgstr ""
+
+#. module: ssi_public_holiday
+#: model:ir.model.fields,field_description:ssi_public_holiday.field_import_holiday_from_ics__ics_file
+msgid "Selected file"
+msgstr ""
